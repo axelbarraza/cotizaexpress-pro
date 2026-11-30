@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <rect width="128" height="128" rx="24" fill="#17191C"/>
+  <rect x="10" y="10" width="108" height="108" rx="18" stroke="#2D3239" stroke-width="2"/>
+  <!-- Architectural grid accents -->
+  <path d="M24 40H104M24 88H104M40 24V104M88 24V104" stroke="#262A30" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <!-- Precision Draft Corner -->
+  <path d="M32 88V36C32 33.7909 33.7909 32 36 32H88" stroke="#C86D2D" stroke-width="7" stroke-linecap="round"/>
+  <path d="M48 88V52C48 49.7909 49.7909 48 52 48H88" stroke="#F6F4EF" stroke-width="5" stroke-linecap="round"/>
+  <!-- Check / Precision Callout -->
+  <circle cx="84" cy="84" r="18" fill="#1B6B46" stroke="#17191C" stroke-width="4"/>
+  <path d="M76 84.5L81.5 90L93 78.5" stroke="#F6F4EF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

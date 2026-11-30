@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CotizaExpress Pro — Presupuestos Técnicos en 15 Segundos</title>
+  <meta name="description" content="Cotizador técnico multipropósito para herrería, aberturas, climatización y obra seca. Presupuestos por WhatsApp y PDF A4 profesional.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <meta name="theme-color" content="#17191C">
+
+  <!-- Google Fonts with crisp system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <img id="header-brand-logo-img" class="is-hidden" alt="Logo del taller">
+          <svg id="header-brand-logo-svg" viewBox="0 0 40 40" width="28" height="28" fill="none">
+            <path d="M8 31V9C8 8.44772 8.44772 8 9 8H31" stroke="#C86D2D" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M15 31V16C15 15.4477 15.4477 15 16 15H31" stroke="#F6F4EF" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="29" cy="29" r="6" fill="#1B6B46"/>
+            <path d="M26.5 29L28.3 30.8L31.8 27.3" stroke="#F6F4EF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1 id="header-brand-name" class="brand-name">Metalúrgica &amp; Oficios Pro</h1>
+            <span id="header-brand-lic" class="mono-tag lic-tag is-hidden"></span>
+          </div>
+          <div class="brand-meta">
+            <span id="header-brand-city">Córdoba</span>
+            <span>&bull;</span>
+            <span id="header-brand-currency" class="mono-tag">ARS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="view-switcher" role="tablist" aria-label="Selector de vista">
+          <button type="button" id="btn-open-client" class="switch-btn is-active" role="tab" aria-selected="true">Vista Cliente</button>
+          <button type="button" id="btn-open-owner" class="switch-btn" role="tab" aria-selected="false">Panel Profesional</button>
+        </div>
+        <button type="button" id="btn-auth-account" class="btn btn-outline btn-sm">Acceso Pro</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       CLIENT VIEW ("Pedir Presupuesto Rápido")
+       ===================================================================== -->
+  <main id="client-view">
+    <!-- Hero Blueprint Section -->
+    <section class="hero" data-reveal>
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker">
+            <span class="hero-kicker-dot" aria-hidden="true"></span>
+            <span id="hero-kicker-text">COTIZADOR TÉCNICO DE PRECISIÓN</span>
+          </div>
+          <h2 class="hero-title">Pedí tu presupuesto a medida <span>en 15 segundos</span></h2>
+          <p class="hero-subtitle">
+            Elegí el trabajo, cargá tus medidas aproximadas y obtené un estimado transparente al instante con reserva por transferencia y envío directo por WhatsApp.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#catalog-section" class="btn btn-dark">Explorar 16 Trabajos</a>
+            <a href="#client-quoter" class="btn btn-primary">Ir al Cotizador Rápido</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-chip">
+              <strong>16 Rubros</strong>
+              <span>Plantillas técnicas listas</span>
+            </div>
+            <div class="metric-chip">
+              <strong id="hero-metric-currency">ARS</strong>
+              <span>Precios actualizados</span>
+            </div>
+            <div class="metric-chip">
+              <strong>WhatsApp</strong>
+              <span>Detalle estructurado</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline SVG Technical Drafting Blueprint Illustration -->
+        <div class="hero-blueprint-card" aria-label="Plano técnico ilustrativo de cotización">
+          <div class="blueprint-card-head">
+            <span>PLANO REF // CE-SPEC-01</span>
+            <span class="blueprint-status">● MODO PRECISIÓN</span>
+          </div>
+          <div class="blueprint-svg-wrap">
+            <svg viewBox="0 0 420 245" width="100%" xmlns="http://www.w3.org/2000/svg" fill="none">
+              <defs>
+                <pattern id="bpGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" stroke="#2B313A" stroke-width="0.8"/>
+                </pattern>
+              </defs>
+              <rect width="420" height="245" rx="8" fill="#17191C"/>
+              <rect width="420" height="245" rx="8" fill="url(#bpGrid)"/>
+
+              <!-- Dimension lines top -->
+              <path d="M58 28H302" stroke="#C86D2D" stroke-width="1.2"/>
+              <path d="M58 22V34M302 22V34" stroke="#C86D2D" stroke-width="1.2"/>
+              <rect x="142" y="18" width="76" height="18" rx="4" fill="#232830" stroke="#C86D2D" stroke-width="0.9"/>
+              <text x="180" y="30" text-anchor="middle" fill="#F6F4EF" font-family="monospace" font-size="10" font-weight="700">300 cm</text>
+
+              <!-- Dimension lines left -->
+              <path d="M32 48V198" stroke="#C86D2D" stroke-width="1.2"/>
+              <path d="M26 48H38M26 198H38" stroke="#C86D2D" stroke-width="1.2"/>
+              <rect x="8" y="112" width="48" height="18" rx="4" fill="#232830" stroke="#C86D2D" stroke-width="0.9"/>
+              <text x="32" y="124" text-anchor="middle" fill="#F6F4EF" font-family="monospace" font-size="10" font-weight="700">210 cm</text>
+
+              <!-- Main Structural Frame / Sliding Gate & DVH Elevation -->
+              <rect x="58" y="48" width="244" height="150" rx="3" stroke="#F6F4EF" stroke-width="2.5" fill="#20252C"/>
+              <line x1="180" y1="48" x2="180" y2="198" stroke="#F6F4EF" stroke-width="2"/>
+              <!-- Slats / Structural Ribs -->
+              <line x1="76" y1="54" x2="76" y2="192" stroke="#5D6673" stroke-width="1.5"/>
+              <line x1="94" y1="54" x2="94" y2="192" stroke="#5D6673" stroke-width="1.5"/>
+              <line x1="112" y1="54" x2="112" y2="192" stroke="#5D6673" stroke-width="1.5"/>
+              <line x1="130" y1="54" x2="130" y2="192" stroke="#5D6673" stroke-width="1.5"/>
+              <line x1="148" y1="54" x2="148" y2="192" stroke="#5D6673" stroke-width="1.5"/>
+              <line x1="166" y1="54" x2="166" y2="192" stroke="#5D6673" stroke-width="1.5"/>
+
+              <!-- DVH Glass Pane on Right Half -->
+              <rect x="190" y="58" width="102" height="130" stroke="#85B8CB" stroke-width="1.2" fill="rgba(133,184,203,0.1)"/>
+              <line x1="205" y1="74" x2="232" y2="101" stroke="#85B8CB" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="205" y1="88" x2="219" y2="102" stroke="#85B8CB" stroke-width="1.2" stroke-linecap="round"/>
+
+              <!-- Track / Motor Detail -->
+              <rect x="54" y="198" width="254" height="8" rx="2" fill="#C86D2D"/>
+              <circle cx="82" cy="202" r="3" fill="#17191C"/>
+              <circle cx="278" cy="202" r="3" fill="#17191C"/>
+
+              <!-- Technical Callout Box Right -->
+              <rect x="316" y="48" width="90" height="150" rx="6" fill="#232830" stroke="#363D47"/>
+              <text x="326" y="68" fill="#C86D2D" font-family="monospace" font-size="9" font-weight="700">FICHA OBRA</text>
+              <line x1="326" y1="74" x2="396" y2="74" stroke="#363D47"/>
+              <text x="326" y="92" fill="#B4B9C2" font-family="sans-serif" font-size="9">Superficie</text>
+              <text x="326" y="106" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="700">6.30 m²</text>
+              <text x="326" y="128" fill="#B4B9C2" font-family="sans-serif" font-size="9">Terminación</text>
+              <text x="326" y="142" fill="#6CE0A6" font-family="monospace" font-size="10" font-weight="700">REFORZADO</text>
+              <rect x="326" y="160" width="70" height="24" rx="4" fill="#1B6B46"/>
+              <text x="361" y="175" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="9" font-weight="700">LISTO PDF</text>
+
+              <!-- Bottom Title Block -->
+              <text x="58" y="230" fill="#9097A3" font-family="monospace" font-size="9">HERRERÍA • ABERTURAS DVH • CLIMATIZACIÓN • OBRA SECA</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Grid Section -->
+    <section id="catalog-section" class="section" data-reveal>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">CATÁLOGO DE OFICIOS</div>
+            <h2 class="section-title">1. Elegí el trabajo a presupuestar</h2>
+            <p class="section-desc">Seleccioná una plantilla para cargar automáticamente sus medidas base en el cotizador.</p>
+          </div>
+          <div class="mono-tag" id="catalog-count-badge">16 trabajos disponibles</div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="category-pills" class="category-pills" role="tablist" aria-label="Filtrar por rubro">
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- Works Grid -->
+        <div id="catalog-grid" class="work-grid">
+          <!-- 16 .work-card elements populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Quick Quoter (#client-quoter) -->
+    <section id="client-quoter" class="section quoter-section" data-reveal>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">COTIZADOR RÁPIDO EN VIVO</div>
+            <h2 class="section-title">2. Ajustá medidas, terminación y enviá tu consulta</h2>
+            <p class="section-desc">El cálculo se actualiza en tiempo real según superficie o unidades y nivel de terminación.</p>
+          </div>
+        </div>
+
+        <div class="quoter-layout">
+          <!-- Left Controls Card -->
+          <div class="panel-card">
+            <div class="selected-work-banner">
+              <div>
+                <h3 id="quoter-selected-title">Portón Corredizo Automatizable</h3>
+                <p id="quoter-selected-meta">Herrería &amp; Portones &bull; Unidad: m²</p>
+              </div>
+              <span id="quoter-unit-badge" class="mono-tag">m²</span>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="field" id="field-client-width">
+                <label for="client-width">Ancho / Largo (cm)</label>
+                <input type="number" id="client-width" class="input mono-input" min="20" max="5000" step="5" value="300">
+              </div>
+              <div class="field" id="field-client-height">
+                <label for="client-height">Alto (cm)</label>
+                <input type="number" id="client-height" class="input mono-input" min="20" max="3000" step="5" value="210">
+              </div>
+              <div class="field">
+                <label for="client-qty">Cantidad (<span id="client-qty-unit">paños/unid</span>)</label>
+                <input type="number" id="client-qty" class="input mono-input" min="1" max="500" step="1" value="1">
+              </div>
+            </div>
+
+            <div class="sub-block">
+              <label class="sub-block-title" style="display:block;">Nivel de terminación y materiales</label>
+              <div id="tier-options" class="option-group">
+                <button type="button" class="opt-btn is-active" data-tier="estandar">
+                  <strong>Estándar</strong>
+                  <span>Base profesional</span>
+                </button>
+                <button type="button" class="opt-btn" data-tier="reforzado">
+                  <strong>Reforzado</strong>
+                  <span>+22% espesor / herrajes</span>
+                </button>
+                <button type="button" class="opt-btn" data-tier="premium">
+                  <strong>Premium</strong>
+                  <span>+45% acabado superior</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="sub-block">
+              <label class="sub-block-title" style="display:block;">Prioridad de ejecución</label>
+              <div id="urgency-options" class="option-group option-group-2">
+                <button type="button" class="opt-btn is-active" data-urgency="normal">
+                  <strong>Normal</strong>
+                  <span>Plazo estándar de taller</span>
+                </button>
+                <button type="button" class="opt-btn" data-urgency="express">
+                  <strong>Express +15%</strong>
+                  <span>Prioridad de fabricación</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Optional Photo Upload -->
+            <div class="photo-upload-box">
+              <div class="photo-upload-row">
+                <div>
+                  <strong style="font-size:0.86rem; display:block;">Foto del espacio / plano (opcional)</strong>
+                  <span style="font-size:0.76rem; color:var(--ink-muted);">Adjuntá una imagen de referencia para validar medidas</span>
+                </div>
+                <input type="file" id="client-photo-input" accept="image/*" style="max-width:230px; font-size:0.8rem;">
+              </div>
+              <div id="client-photo-preview-wrap" class="photo-preview-wrap is-hidden">
+                <img id="client-photo-preview" alt="Vista previa de foto cargada">
+                <div>
+                  <div id="client-photo-info" style="font-size:0.8rem; font-weight:700;">Imagen lista</div>
+                  <button type="button" id="btn-clear-client-photo" class="btn btn-ghost btn-sm" style="margin-top:4px;">Quitar foto</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-block">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="client-name">Tu Nombre</label>
+                  <input type="text" id="client-name" class="input" placeholder="Ej: Martín López">
+                </div>
+                <div class="field">
+                  <label for="client-zone">Barrio / Zona</label>
+                  <input type="text" id="client-zone" class="input" placeholder="Ej: Nueva Córdoba / Centro">
+                </div>
+              </div>
+              <div class="field" style="margin-top:12px;">
+                <label for="client-notes">Aclaraciones opcionales</label>
+                <input type="text" id="client-notes" class="input" placeholder="Ej: Color negro microtexturado, incluye retiro de reja anterior">
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Summary Dark Card -->
+          <aside class="summary-dark-card">
+            <div class="summary-kicker">RESUMEN ESTIMADO</div>
+            <h3 id="summary-work-title" class="summary-work-name">Portón Corredizo Automatizable</h3>
+
+            <ul class="summary-specs">
+              <li><span>Cómputo métrico</span><strong id="summary-measure-text">6.30 m² (300×210 cm)</strong></li>
+              <li><span>Terminación</span><strong id="summary-tier-text">Estándar</strong></li>
+              <li><span>Prioridad</span><strong id="summary-urgency-text">Normal</strong></li>
+              <li><span>Plazo estimado</span><strong id="summary-lead-text">12 días hábiles</strong></li>
+            </ul>
+
+            <div class="estimate-box">
+              <span class="estimate-label">Inversión estimada total</span>
+              <div id="client-estimate-price" class="estimate-amount">$913.500</div>
+              <div class="deposit-row">
+                <span id="client-deposit-label">Seña (50%)</span>
+                <strong id="client-deposit-amount">$456.800</strong>
+              </div>
+            </div>
+
+            <a id="btn-send-wa-quote" href="https://wa.me/5493510000000" target="_blank" rel="noopener noreferrer" class="btn btn-forest btn-block">
+              Enviar Presupuesto por WhatsApp
+            </a>
+            <p class="summary-disclaimer">
+              Valor orientativo sujeto a verificación técnica en obra. Transferencia vía Alias: <span id="summary-alias-text" class="mono-tag" style="background:#2A2F37; color:#F6F4EF; border-color:#3B424D;">cotiza.oficios.mp</span>
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       OWNER VIEW ("Panel Profesional")
+       ===================================================================== -->
+  <section id="owner-view" class="owner-section is-hidden">
+    <div class="container">
+      <!-- PIN Gate -->
+      <div id="owner-pin-gate" class="pin-gate-card">
+        <div class="section-kicker">ACCESO PROFESIONAL</div>
+        <h2>Ingresá al Panel del Taller</h2>
+        <p>Administrá tus presupuestos formales en PDF A4, costos internos ocultos, lista de precios y marca propia.</p>
+
+        <form id="owner-pin-form" novalidate>
+          <div class="field">
+            <label for="owner-pin-input">PIN de Propietario (Demo: 1234)</label>
+            <input type="password" id="owner-pin-input" name="pin" class="input mono-input" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="current-password" required>
+          </div>
+          <div id="owner-pin-error" class="pin-error is-hidden" role="alert">PIN incorrecto. Probá con 1234 o ingresá con tu cuenta.</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+            <button type="submit" class="btn btn-dark" style="flex:1;">Desbloquear Panel</button>
+            <button type="button" id="btn-demo-pin-unlock" class="btn btn-outline">Demo PIN 1234</button>
+          </div>
+        </form>
+
+        <div class="sub-block" style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <span style="font-size:0.82rem; color:var(--ink-muted);">¿Preferís cuenta local con email?</span>
+          <button type="button" id="btn-open-auth-from-gate" class="btn btn-ghost btn-sm">Registrarme / Iniciar Sesión</button>
+        </div>
+      </div>
+
+      <!-- Unlocked Owner Panel (#owner-panel) -->
+      <div id="owner-panel" class="is-hidden">
+        <div class="owner-header-bar">
+          <div>
+            <h2>Panel Profesional — <span id="owner-brand-heading">Metalúrgica &amp; Oficios Pro</span></h2>
+            <p id="owner-session-info">Sesión activa: Modo Propietario</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="btn-owner-to-client" class="btn btn-outline btn-sm" style="background:transparent; color:#FFF; border-color:#4A515B;">Ver Vista Cliente</button>
+            <button type="button" id="btn-owner-logout" class="btn btn-primary btn-sm">Bloquear / Salir</button>
+          </div>
+        </div>
+
+        <!-- Owner Tabs -->
+        <div class="owner-tabs" role="tablist">
+          <button type="button" class="owner-tab-btn is-active" data-owner-tab="builder">1. Armador de Presupuesto Formal (15 seg)</button>
+          <button type="button" class="owner-tab-btn" data-owner-tab="prices">2. Lista de Precios</button>
+          <button type="button" class="owner-tab-btn" data-owner-tab="brand">3. Mi Marca &amp; Datos</button>
+        </div>
+
+        <!-- TAB 1: Formal Quote Builder -->
+        <div id="owner-tab-builder" class="owner-tab-pane">
+          <div class="builder-grid">
+            <div class="panel-card">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="own-quote-client">Nombre del Cliente</label>
+                  <input type="text" id="own-quote-client" class="input" placeholder="Ej: Estudio Arquitectura Norte">
+                </div>
+                <div class="field">
+                  <label for="own-quote-address">Dirección / Obra</label>
+                  <input type="text" id="own-quote-address" class="input" placeholder="Ej: Av. Rafael Núñez 4120">
+                </div>
+              </div>
+
+              <div class="form-grid-3" style="margin-top:12px; align-items:end;">
+                <div class="field">
+                  <label for="own-deposit-pct">Porcentaje <span id="own-deposit-pct-label">Seña</span> (%)</label>
+                  <input type="number" id="own-deposit-pct" class="input mono-input" min="0" max="100" value="50">
+                </div>
+                <div class="field">
+                  <label for="own-validity-days">Validez (días)</label>
+                  <input type="number" id="own-validity-days" class="input mono-input" min="1" max="90" value="15">
+                </div>
+                <div>
+                  <label class="checkbox-pill" for="chk-hide-internal-cost">
+                    <input type="checkbox" id="chk-hide-internal-cost">
+                    <span>Modo Cliente: Ocultar margen interno</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Quick Add from Catalog -->
+              <div class="sub-block">
+                <h3 class="sub-block-title">Agregar rápido desde catálogo</h3>
+                <div class="inline-add-row">
+                  <div class="field">
+                    <label for="own-catalog-select">Trabajo plantilla</label>
+                    <select id="own-catalog-select" class="select"></select>
+                  </div>
+                  <div class="field">
+                    <label for="own-catalog-qty">Cant. / m² / ml</label>
+                    <input type="number" id="own-catalog-qty" class="input mono-input" min="0.1" step="0.1" value="6.3">
+                  </div>
+                  <button type="button" id="btn-add-catalog-item" class="btn btn-dark">+ Agregar</button>
+                </div>
+              </div>
+
+              <!-- Custom Line Item -->
+              <div class="sub-block">
+                <h3 class="sub-block-title">Agregar ítem personalizado</h3>
+                <div class="custom-add-row">
+                  <div class="field">
+                    <label for="own-custom-desc">Descripción</label>
+                    <input type="text" id="own-custom-desc" class="input" placeholder="Ej: Motor corredizo 600kg">
+                  </div>
+                  <div class="field">
+                    <label for="own-custom-unit">Unid.</label>
+                    <select id="own-custom-unit" class="select">
+                      <option value="unid">unid</option>
+                      <option value="m²">m²</option>
+                      <option value="ml">ml</option>
+                      <option value="global">global</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="own-custom-qty">Cant.</label>
+                    <input type="number" id="own-custom-qty" class="input mono-input" min="0.1" step="0.1" value="1">
+                  </div>
+                  <div class="field">
+                    <label for="own-custom-price">Precio Unit.</label>
+                    <input type="number" id="own-custom-price" class="input mono-input" min="0" step="100" placeholder="120000">
+                  </div>
+                  <div class="field internal-cost-block">
+                    <label for="own-custom-cost">Costo Int.</label>
+                    <input type="number" id="own-custom-cost" class="input mono-input" min="0" step="100" placeholder="65000">
+                  </div>
+                  <button type="button" id="btn-add-custom-item" class="btn btn-outline">+ Ítem</button>
+                </div>
+              </div>
+
+              <!-- Quote Items Table -->
+              <div class="sub-block">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+                  <h3 class="sub-block-title" style="margin:0;">Detalle del Presupuesto (<span id="own-quote-code-badge" class="mono-tag">CE-1001</span>)</h3>
+                  <button type="button" id="btn-new-quote-reset" class="btn btn-ghost btn-sm">Nuevo Código CE</button>
+                </div>
+                <div class="quote-items-table-wrap">
+                  <table class="quote-table">
+                    <thead>
+                      <tr>
+                        <th>Concepto</th>
+                        <th>Cant.</th>
+                        <th>Unitario</th>
+                        <th class="internal-cost-col">Costo Int.</th>
+                        <th>Subtotal</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody id="own-quote-tbody">
+                      <!-- .quote-line-item rows rendered by app.js -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formal Quote Totals & PDF Export -->
+            <aside class="summary-dark-card">
+              <div class="summary-kicker">EMISIÓN FORMAL A4</div>
+              <h3 class="summary-work-name">Resumen Económico</h3>
+
+              <ul class="summary-specs">
+                <li><span>Código</span><strong id="own-summary-code">CE-1001</strong></li>
+                <li><span>Ítems incluidos</span><strong id="own-summary-count">0</strong></li>
+                <li><span>Subtotal</span><strong id="own-quote-subtotal">$0</strong></li>
+                <li><span>Saldo contra entrega</span><strong id="own-quote-balance">$0</strong></li>
+              </ul>
+
+              <div class="estimate-box">
+                <span class="estimate-label">Total Presupuesto</span>
+                <div id="own-quote-total-big" class="estimate-amount">$0</div>
+                <div class="deposit-row">
+                  <span id="own-deposit-label">Seña (50%)</span>
+                  <strong id="own-deposit-amount">$0</strong>
+                </div>
+                <div id="own-quote-margin-box" class="margin-box internal-cost-block">
+                  <div>Costo interno: <strong id="own-internal-cost-total">$0</strong></div>
+                  <div>Margen bruto: <strong id="own-internal-margin-total">$0 (0%)</strong></div>
+                </div>
+              </div>
+
+              <div style="display:grid; gap:10px;">
+                <button type="button" id="btn-download-quote-pdf" class="btn btn-primary btn-block">
+                  Descargar Presupuesto PDF A4
+                </button>
+                <a id="btn-share-formal-wa" href="https://wa.me/5493510000000" target="_blank" rel="noopener noreferrer" class="btn btn-forest btn-block">
+                  Enviar Detalle Formal por WhatsApp
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- TAB 2: Price List Editor -->
+        <div id="owner-tab-prices" class="owner-tab-pane is-hidden">
+          <div class="panel-card">
+            <div class="section-header" style="margin-bottom:14px;">
+              <div>
+                <h3 style="margin:0; font-size:1.15rem; font-weight:800;">Lista de Precios Base (moneda base ARS)</h3>
+                <p style="margin:2px 0 0; font-size:0.84rem; color:var(--ink-muted);">Cualquier cambio actualiza inmediatamente las tarjetas y el cotizador de clientes.</p>
+              </div>
+              <input type="search" id="price-search-input" class="input" placeholder="Buscar trabajo..." style="max-width:240px;">
+            </div>
+
+            <div id="price-list-container" class="price-list-grid">
+              <!-- Populated by app.js -->
+            </div>
+
+            <form id="own-new-work-form" class="sub-block">
+              <h3 class="sub-block-title">+ Agregar Nuevo Trabajo Personalizado al Catálogo</h3>
+              <div class="custom-add-row">
+                <div class="field">
+                  <label for="new-work-title">Nombre del trabajo</label>
+                  <input type="text" id="new-work-title" class="input" placeholder="Ej: Techado chapa trapezoidal" required>
+                </div>
+                <div class="field">
+                  <label for="new-work-category">Rubro</label>
+                  <select id="new-work-category" class="select">
+                    <option value="herreria">Herrería &amp; Portones</option>
+                    <option value="aberturas">Aberturas &amp; Vidriería</option>
+                    <option value="clima">Climatización &amp; Elec.</option>
+                    <option value="obra">Pintura &amp; Obra Seca</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="new-work-unit">Unidad</label>
+                  <select id="new-work-unit" class="select">
+                    <option value="m²">m²</option>
+                    <option value="ml">ml</option>
+                    <option value="unid">unid</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="new-work-price">Precio Base (ARS)</label>
+                  <input type="number" id="new-work-price" class="input mono-input" min="100" step="100" placeholder="55000" required>
+                </div>
+                <div class="field">
+                  <label for="new-work-lead">Plazo (días)</label>
+                  <input type="number" id="new-work-lead" class="input mono-input" min="1" max="90" value="5" required>
+                </div>
+                <button type="submit" class="btn btn-dark">Guardar Trabajo</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB 3: Brand & Tenant Data -->
+        <div id="owner-tab-brand" class="owner-tab-pane is-hidden">
+          <div class="panel-card">
+            <h3 style="margin:0 0 14px; font-size:1.15rem; font-weight:800;">Configuración de Marca, Moneda y Link del Cliente</h3>
+            <form id="brand-settings-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="brand-name-input">Nombre del Negocio / Taller</label>
+                  <input type="text" id="brand-name-input" class="input" required>
+                </div>
+                <div class="field">
+                  <label for="brand-city-input">Ciudad / Cobertura</label>
+                  <input type="text" id="brand-city-input" class="input" required>
+                </div>
+                <div class="field">
+                  <label for="brand-wa-input">WhatsApp (código país + número, sin +)</label>
+                  <input type="text" id="brand-wa-input" class="input mono-input" placeholder="5493510000000" required>
+                </div>
+                <div class="field">
+                  <label for="brand-alias-input">Alias / CBU / Cuenta Transferencia</label>
+                  <input type="text" id="brand-alias-input" class="input mono-input" placeholder="taller.sur.mp">
+                </div>
+                <div class="field">
+                  <label for="brand-currency-select">Moneda Local</label>
+                  <select id="brand-currency-select" class="select">
+                    <option value="ARS">ARS — Peso Argentino ($ · Seña)</option>
+                    <option value="CLP">CLP — Peso Chileno ($ CLP · Abono)</option>
+                    <option value="USD">USD — Dólar (USD · Seña)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="brand-deposit-input">Seña / Abono por defecto (%)</label>
+                  <input type="number" id="brand-deposit-input" class="input mono-input" min="0" max="100" value="50">
+                </div>
+                <div class="field">
+                  <label for="brand-lic-input">Matrícula / Licencia (opcional)</label>
+                  <input type="text" id="brand-lic-input" class="input mono-input" placeholder="PS5-1024">
+                </div>
+                <div class="field">
+                  <label for="brand-pin-input">Cambiar PIN de Acceso (actual: 1234)</label>
+                  <input type="text" id="brand-pin-input" class="input mono-input" maxlength="12" placeholder="1234">
+                </div>
+              </div>
+
+              <div class="sub-block">
+                <label class="sub-block-title" style="display:block;">Logo del Taller (se muestra en el encabezado y en el PDF A4)</label>
+                <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+                  <img id="brand-logo-preview" class="brand-logo-preview is-hidden" alt="Logo guardado">
+                  <input type="file" id="brand-logo-input" accept="image/*">
+                  <button type="button" id="btn-clear-logo" class="btn btn-ghost btn-sm is-hidden">Quitar Logo</button>
+                </div>
+              </div>
+
+              <div class="sub-block" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary">Guardar Cambios de Marca</button>
+                <span style="font-size:0.82rem; color:var(--ink-muted);">Guardado automáticamente por tenant en este dispositivo.</span>
+              </div>
+            </form>
+
+            <div class="sub-block">
+              <label class="sub-block-title" for="brand-share-url" style="display:block;">Link directo multi-tenant para compartir con tus clientes</label>
+              <div class="share-url-box">
+                <input type="text" id="brand-share-url" class="input mono-input" readonly>
+                <button type="button" id="btn-copy-share-url" class="btn btn-dark">Copiar Link</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       AUTH MODAL (#auth-modal) — Local Offline Register & Login
+       ===================================================================== -->
+  <div id="auth-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="auth-modal-title">Cuenta Profesional Local</h3>
+        <button type="button" id="btn-close-auth" class="btn btn-ghost btn-sm" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div id="auth-logged-in-box" class="is-hidden">
+        <p style="margin:0 0 12px; font-size:0.9rem;">Sesión iniciada como <strong id="auth-active-user-label"></strong>.</p>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="btn-auth-go-panel" class="btn btn-dark" style="flex:1;">Ir al Panel Profesional</button>
+          <button type="button" id="btn-auth-logout" class="btn btn-outline">Cerrar Sesión</button>
+        </div>
+      </div>
+
+      <div id="auth-forms-box">
+        <div class="auth-tabs">
+          <button type="button" id="btn-auth-tab-login" class="switch-btn is-active">Iniciar Sesión</button>
+          <button type="button" id="btn-auth-tab-register" class="switch-btn">Crear Cuenta</button>
+        </div>
+
+        <form id="auth-login-form">
+          <div class="field">
+            <label for="login-email">Email o Usuario</label>
+            <input type="email" id="login-email" class="input" placeholder="taller@ejemplo.com" required>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label for="login-password">Contraseña</label>
+            <input type="password" id="login-password" class="input" placeholder="••••••••" required>
+          </div>
+          <div style="display:grid; gap:8px; margin-top:14px;">
+            <button type="submit" class="btn btn-dark btn-block">Ingresar</button>
+            <button type="button" id="btn-demo-owner-fill" class="btn btn-outline btn-block">Autocompletar Demo Propietario</button>
+          </div>
+        </form>
+
+        <form id="auth-register-form" class="is-hidden">
+          <div class="field">
+            <label for="reg-name">Nombre / Responsable</label>
+            <input type="text" id="reg-name" class="input" placeholder="Carlos Méndez" required>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label for="reg-email">Email</label>
+            <input type="email" id="reg-email" class="input" placeholder="carlos@taller.com" required>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label for="reg-password">Contraseña</label>
+            <input type="password" id="reg-password" class="input" minlength="4" placeholder="Mínimo 4 caracteres" required>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="submit" class="btn btn-primary btn-block">Registrarme y Desbloquear Panel</button>
+          </div>
+        </form>
+
+        <div id="auth-feedback" class="auth-msg is-hidden" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="app-toast" class="toast is-hidden" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footer-brand-name">Metalúrgica &amp; Oficios Pro</strong> &mdash; <span id="footer-brand-city">Córdoba</span>
+      </div>
+      <div class="mono-tag">CotizaExpress Pro &bull; Precisión Industrial</div>
+    </div>
+  </footer>
+
+  <!-- Local Vendor & App Scripts (zero external CDNs) -->
+  <script src="./vendor/jspdf.umd.min.js"></script>
+  <script src="./js/catalog_data.js"></script>
+  <script src="./js/pdf_generator.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

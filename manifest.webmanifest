@@ -1,0 +1,17 @@
+{
+  "name": "CotizaExpress Pro",
+  "short_name": "CotizaExpress",
+  "description": "Presupuestos de precisión en 15 segundos para herrería, aberturas, climatización y obra seca.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F4EF",
+  "theme_color": "#17191C",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
