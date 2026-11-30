@@ -165,13 +165,28 @@
       tenant.license = params.get('lic').trim();
     }
 
-    var rubroParam = (params.get('rubro') || '').toLowerCase().trim();
-    if (rubroParam === 'herreria' || rubroParam === 'aberturas' || rubroParam === 'clima' || rubroParam === 'obra') {
-      state.activeCategory = rubroParam;
+    var hintStr = ((params.get('rubro') || '') + ' ' + (params.get('n') || ''))
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+    var matchedCat = '';
+    if (/(clima|aire|split|electric|refriger|gas)/.test(hintStr)) matchedCat = 'clima';
+    else if (/(abertur|alumin|vidri|ventan|pvc)/.test(hintStr)) matchedCat = 'aberturas';
+    else if (/(pintor|pintura|durlock|obra|construc|alban|plom|techo|imperme)/.test(hintStr)) matchedCat = 'obra';
+    else if (/(herrer|porton|reja|metalurg|soldad)/.test(hintStr)) matchedCat = 'herreria';
+    if (matchedCat) {
+      state.activeCategory = matchedCat;
     }
 
     state.tenant = tenant;
     state.quote.depositPct = Number(tenant.defaultDepositPct) || 50;
+    if (matchedCat) {
+      var catWorks = getMergedCatalog().filter(function (w) { return w.category === matchedCat; });
+      if (catWorks.length) {
+        state.selectedWorkId = catWorks[0].id;
+      }
+    }
     saveTenantState();
   }
 
